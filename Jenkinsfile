@@ -5,11 +5,12 @@
  * Script Path  : Jenkinsfile.stage
  * Credentials  : github-pat (checkout), ghcr-token (push to GHCR), the same IDs as the existing job.
  *
- * Builds ghcr.io/euroasiasci/one-be, then triggers the platform deploy job with APPLICATION=one-be,
- * which runs compose/dev/one-be.yml from Euroasia_inspection_infrastructure on the shared dev VM:
- *   API    https://api.one.dev.euroasiasci.com  (host nginx -> 127.0.0.1:8004)
+ * Builds ghcr.io/euroasiasci/client-portal-be (v2 code replaces the v1 app under the same name), then triggers
+ * the platform deploy job with APPLICATION=client-portal-be, which runs compose/dev/client-portal-be.yml from
+ * Euroasia_inspection_infrastructure on the shared dev VM:
+ *   API    https://api.one.dev.euroasiasci.com  (host nginx -> 127.0.0.1:8002)
  *   FE     https://one.dev.euroasiasci.com
- *   secret /opt/apps/secrets/dev/one-be.env
+ *   secret /opt/apps/secrets/dev/client-portal-be.env (v2 variable names)
  * TODO before the first run: confirm REPO_URL and GIT_BRANCH.
  */
 
@@ -26,7 +27,7 @@ pipeline {
     }
 
     environment {
-        APP_NAME        = "one-be"
+        APP_NAME        = "client-portal-be"
         REPO_URL        = "https://github.com/ankittyagi140/euroasia_clientportal_BE.git"
         GIT_BRANCH      = "dev"
         DOCKER_BUILDKIT = "1"
@@ -57,7 +58,7 @@ pipeline {
             steps {
                 sh '''
                 set -eux
-                CI_CONTAINER="one-be-ci-${BUILD_NUMBER}"
+                CI_CONTAINER="client-portal-be-ci-${BUILD_NUMBER}"
                 docker rm -f "${CI_CONTAINER}" >/dev/null 2>&1 || true
                 cleanup() { docker rm -f "${CI_CONTAINER}" >/dev/null 2>&1 || true; }
                 trap cleanup EXIT
