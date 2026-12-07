@@ -8,7 +8,7 @@
  * Builds ghcr.io/euroasiasci/client-portal-be (v2 code replaces the v1 app under the same name), then triggers
  * the platform deploy job with APPLICATION=client-portal-be, which runs compose/dev/client-portal-be.yml from
  * Euroasia_inspection_infrastructure on the shared dev VM:
- *   API    https://api.one.dev.euroasiasci.com  (host nginx -> 127.0.0.1:8002)
+ *   API    https://one.api.dev.euroasiasci.com  (host nginx -> 127.0.0.1:8002)
  *   FE     https://one.dev.euroasiasci.com
  *   secret /opt/apps/secrets/dev/client-portal-be.env (v2 variable names)
  * TODO before the first run: confirm REPO_URL and GIT_BRANCH.
